@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-norm"
+version = "0.1.0"
+description = "LoRA-Norm: post-training gain normalization for LoRA adapters."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "safetensors>=0.4.2",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+# LoRA training and the benchmark evaluators used in the paper.
+experiments = [
+    "transformers>=4.45",
+    "peft>=0.11",
+    "datasets>=2.18",
+    "accelerate>=0.28",
+    "sentencepiece",
+    "protobuf",
+    "human-eval>=1.0.3",
+    "langdetect",
+]
+dev = ["pytest"]
+
+[project.scripts]
+lora-norm = "lora_norm.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

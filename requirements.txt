@@ -1,0 +1,18 @@
+# Install PyTorch for your CUDA version first: https://pytorch.org
+
+# LoRA-Norm itself
+safetensors>=0.4.2
+huggingface_hub
+
+# LoRA training and evaluation
+transformers>=4.45
+peft>=0.11
+datasets>=2.18
+accelerate>=0.28
+sentencepiece
+protobuf
+human-eval>=1.0.3   # HumanEval scoring
+langdetect          # IFEval language instructions
+
+# Optional: fast batched inference for the evaluators (--use_vllm)
+# vllm
